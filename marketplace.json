@@ -1,0 +1,43 @@
+{
+  "listings": [
+    {
+      "id": 1,
+      "farmer": "Ahmed Raza (demo)",
+      "crop": "Wheat",
+      "variety": "Galaxy-2013",
+      "quantity": 100.0,
+      "unit": "maund",
+      "price_per_unit": 4200.0,
+      "location": "Chakwal",
+      "phone": "03001234567",
+      "status": "available",
+      "created": "2026-11-20"
+    },
+    {
+      "id": 2,
+      "farmer": "Fatima Bibi (demo)",
+      "crop": "Potatoes",
+      "variety": "Desiree",
+      "quantity": 500.0,
+      "unit": "kg",
+      "price_per_unit": 85.0,
+      "location": "Okara",
+      "phone": "03019876543",
+      "status": "available",
+      "created": "2026-11-22"
+    },
+    {
+      "id": 3,
+      "farmer": "Bilal Hussain (demo)",
+      "crop": "Mangoes",
+      "variety": "Chaunsa",
+      "quantity": 40.0,
+      "unit": "crate",
+      "price_per_unit": 2500.0,
+      "location": "Multan",
+      "phone": null,
+      "status": "available",
+      "created": "2026-11-25"
+    }
+  ]
+}

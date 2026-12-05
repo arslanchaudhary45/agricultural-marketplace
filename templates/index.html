@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="stats">
+<div class="stat"><div class="label">Listings</div><div class="value">{{ stats.listings }}</div></div><div class="stat"><div class="label">Available</div><div class="value">{{ stats.available }}</div></div><div class="stat"><div class="label">Sold</div><div class="value">{{ stats.sold }}</div></div><div class="stat"><div class="label">Total value (PKR)</div><div class="value">{{ stats.total_value }}</div></div>
+</div>
+
+
+<div class="card">
+  <h2>Find produce</h2>
+  <form method="get" action="{{ url_for('search') }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="q">Crop</label>
+        <input type="text" id="q" name="q" placeholder="e.g. Wheat" value="{{ request.args.get('q', '') }}">
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" placeholder="e.g. Chakwal" value="{{ request.args.get('location', '') }}">
+      </div>
+    </div>
+    <button class="btn" type="submit">Search</button>
+    <a class="btn secondary" href="{{ url_for('index') }}">Show all</a>
+  </form>
+</div>
+
+
+<div class="card">
+  <h2>Add a listing</h2>
+  <form method="post" action="{{ url_for('add_listing') }}">
+    <div class="form-row">
+      <div class="field">
+        <label for="farmer">Farmer</label>
+        <input type="text" id="farmer" name="farmer" required>
+      </div>
+      <div class="field">
+        <label for="crop">Crop</label>
+        <input type="text" id="crop" name="crop" required>
+      </div>
+      <div class="field">
+        <label for="variety">Variety</label>
+        <input type="text" id="variety" name="variety">
+      </div>
+      <div class="field">
+        <label for="quantity">Quantity</label>
+        <input type="number" id="quantity" name="quantity" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="unit">Unit</label>
+        <select id="unit" name="unit">
+          <option value="kg" selected>kg</option>
+          <option value="maund" >maund</option>
+          <option value="ton" >ton</option>
+          <option value="crate" >crate</option>
+          <option value="dozen" >dozen</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="price_per_unit">Price / unit (PKR)</label>
+        <input type="number" id="price_per_unit" name="price_per_unit" step="any" min="0" required>
+      </div>
+      <div class="field">
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone</label>
+        <input type="text" id="phone" name="phone">
+      </div>
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" name="status">
+          <option value="available" selected>available</option>
+          <option value="sold" >sold</option>
+          <option value="reserved" >reserved</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" type="submit">Add listing</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Listings</h2>
+  {% if listings %}
+  <table>
+    <thead>
+      <tr><th>#</th><th>Farmer</th><th>Crop</th><th>Variety</th><th>Quantity</th><th>Unit</th><th>Price / unit (PKR)</th><th>Location</th><th>Phone</th><th>Status</th><th>Total value (PKR)</th><th></th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for r in listings %}
+      <tr><td>{{ r.id }}</td><td>{{ r.farmer or '&ndash;' }}</td><td>{{ r.crop or '&ndash;' }}</td><td>{{ r.variety or '&ndash;' }}</td><td class="num">{{ r.quantity }}</td><td>{{ r.unit or '&ndash;' }}</td><td class="num">{{ r.price_per_unit }}</td><td>{{ r.location or '&ndash;' }}</td><td>{{ r.phone or '&ndash;' }}</td><td>{{ r.status or '&ndash;' }}</td><td class="num">{{ (r.quantity or 0) * (r.price_per_unit or 0) }}</td><td>{% if r.status == "available" %}<form class="inline" method="post" action="{{ url_for('mark_sold', record_id=r.id) }}"><button class="btn small" type="submit">Mark sold</button></form>{% endif %}</td>      <td><div class="btn-row"><a class="btn small secondary" href="{{ url_for('edit_listing_form', record_id=r.id) }}">Edit</a><form class="inline" method="post" action="{{ url_for('delete_listing', record_id=r.id) }}"><button class="btn small danger" type="submit" data-confirm="Delete this listing?">Delete</button></form></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">No listings yet. Add the first one above.</p>
+  {% endif %}
+</div>
+
+{% endblock %}
